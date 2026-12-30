@@ -24,11 +24,11 @@ body{color-scheme:dark;margin:0;min-height:100vh;display:grid;place-items:center
 main{width:100%;max-width:440px}
 h1{font-size:34px;line-height:1.05;font-weight:600;margin:0 0 6px}
 p{margin:0}
-#mesos{display:flex;gap:8px;margin-top:20px}
-#mesos button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#8d0d21;color:#fff;font:500 16px Fredoka,system-ui,sans-serif;cursor:pointer}
-#mesos [aria-pressed=true]{background:#fff;color:#8d0d21}
+#mesos{display:flex;gap:18px;margin-top:12px}
+#mesos button{min-height:44px;padding:0;border:0;background:none;color:#ffd3d9;font:400 15px Fredoka,system-ui,sans-serif;cursor:pointer}
+#mesos [aria-pressed=true]{color:#fff;font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 #mesos button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
-#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 20px}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 20px}
 #cal span{text-align:center;font-size:14px}
 #cal button{position:relative;aspect-ratio:1;border:0;border-radius:10px;padding:0;background:#8d0d21;color:#fff;font:500 16px Fredoka,system-ui,sans-serif}
 #cal button:enabled{cursor:pointer}
@@ -43,7 +43,7 @@ p{margin:0}
 #toca{display:flex;align-items:center;gap:16px;min-height:76px}
 #toca .logo{flex:none;width:76px;height:76px;font-size:36px}
 #toca b{display:block;font-size:26px;line-height:1.1;font-weight:600}
-@media(max-width:600px){body{min-height:100svh;align-content:start;padding-block:clamp(16px,6.5svh,60px) 16px}#mesos{margin-top:clamp(16px,3.5svh,30px)}#cal{margin-block:clamp(12px,2.5svh,22px) clamp(16px,3.5svh,32px)}}
+@media(max-width:600px){body{min-height:100svh;align-content:start;padding-block:clamp(16px,6.5svh,60px) 16px}#mesos{margin-top:clamp(8px,2.5svh,20px)}#cal{margin-block:clamp(6px,1.2svh,10px) clamp(16px,3.5svh,32px)}}
 </style></head><body><main>
 <h1>Calendari d’advent de bretxes de dades</h1>
 <p>Les webs que han filtrat les dades de l’Andrea i l’Olga al novembre i al desembre de 2026.</p>
