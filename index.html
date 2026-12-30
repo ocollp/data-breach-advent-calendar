@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<title>Calendari d’advent de bretxes de dades</title>
+<meta name="claude:search" content="Calendari d'advent petit de desembre de 2026 amb les webs que han filtrat les dades de l'Olga i l'Andrea. Cada dia amb bretxa porta una rodoneta amb el logo de la web i a sota es llegeix la que ha tocat. Fons vermell nadalenc. Advent calendar, data breach tracker.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:dark;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#b0142c;color:#fff;font:16px/1.4 Fredoka,system-ui,sans-serif}
+main{width:100%;max-width:440px}
+h1{font-size:34px;line-height:1.05;font-weight:600;margin:0 0 6px}
+p{margin:0}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:20px 0}
+#cal span{text-align:center;font-size:14px}
+#cal button{position:relative;aspect-ratio:1;border:0;border-radius:10px;padding:0;background:#8d0d21;color:#fff;font:500 16px Fredoka,system-ui,sans-serif}
+#cal button:enabled{cursor:pointer}
+#cal .hoy{outline:2px solid #fff;outline-offset:1px}
+#cal button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.logo{display:grid;place-items:center;border-radius:50%;background:#fff;color:#8d0d21;font-weight:600;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+#cal .logo{position:absolute;inset:7%;font-size:20px}
+#toca{display:flex;align-items:center;gap:16px;min-height:76px}
+#toca .logo{flex:none;width:76px;height:76px;font-size:36px}
+#toca b{display:block;font-size:26px;line-height:1.1;font-weight:600}
+</style></head><body><main>
+<h1>Calendari d’advent de bretxes de dades</h1>
+<p>Les webs que han filtrat les dades de l’Olga i l’Andrea. Desembre de 2026.</p>
+<div id="cal"></div>
+<div id="toca" aria-live="polite"></div>
+</main><script>
+{
+// Per afegir una bretxa: dia, web i (opcional) logo com a data URI.
+const brechas=[
+  {dia:30,web:'Platanomelon',logo:'data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDMyMCAzMjEiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij48c3R5bGU+LmF7ZmlsbDojZmZlZDRifS5ie2ZpbGw6I2ZmZWQ0Y30uY3tmaWxsOiNmMzl9PC9zdHlsZT48cGF0aCBjbGFzcz0iYSIgZD0ibTAgMTYwLjV2MTYwLjVoMzIwdi0zMjFoLTMyMHoiPjwvcGF0aD48cGF0aCBjbGFzcz0iYiIgZD0ibTE0MCAxLjFjLTQuMSAwLjUtMTEuNiAxLjktMTYuNSAzLTUgMS4yLTEyLjggMy41LTE3LjUgNS4xLTQuNyAxLjctMTMuNyA1LjYtMjAgOC45LTYuMyAzLjItMTYuMiA5LjQtMjIgMTMuOC01LjggNC4zLTE0LjggMTIuMy0yMCAxNy43LTUuNCA1LjYtMTIuOSAxNC45LTE3LjIgMjEuNC00LjIgNi4zLTkuNSAxNS4zLTExLjcgMjAtMi4yIDQuNy01LjYgMTMuMi03LjUgMTktMS45IDUuOC00LjQgMTUuOC01LjYgMjIuMy0xLjUgOC41LTIgMTYuMS0yIDI4LjIgMCAxMi4xIDAuNSAxOS43IDIgMjguMyAxLjIgNi40IDMuNyAxNi40IDUuNiAyMi4yIDEuOSA1LjggNS4zIDE0LjMgNy41IDE5IDIuMiA0LjcgNy41IDEzLjcgMTEuNyAyMCA0LjMgNi41IDExLjggMTUuOCAxNy4yIDIxLjQgNS4yIDUuNCAxNC4yIDEzLjQgMjAgMTcuNyA1LjggNC40IDE1LjcgMTAuNiAyMiAxMy44IDYuMyAzLjIgMTQuOSA3LjEgMTkgOC42IDQuMSAxLjQgMTEuMSAzLjUgMTUuNSA0LjYgNC40IDEuMiAxMi43IDIuNyAxOC41IDMuNSA1LjggMC43IDE1LjIgMS40IDIxIDEuNCA1LjggMCAxNS4yLTAuNyAyMS0xLjQgNS44LTAuOCAxNC4xLTIuMyAxOC41LTMuNSA0LjQtMS4xIDExLjQtMy4yIDE1LjUtNC42IDQuMS0xLjUgMTIuNy01LjQgMTktOC42IDYuMy0zLjIgMTYuMi05LjQgMjItMTMuOCA1LjgtNC4zIDE0LjgtMTIuMyAyMC0xNy43IDUuNC01LjYgMTIuOS0xNC45IDE3LjItMjEuNCA0LjItNi4zIDkuNS0xNS4zIDExLjctMjAgMi4yLTQuNyA1LjYtMTMuMiA3LjUtMTkgMS45LTUuOCA0LjQtMTUuOCA1LjYtMjIuMyAxLjUtOC41IDItMTYuMSAyLTI4LjIgMC0xMi4xLTAuNS0xOS43LTItMjguMy0xLjItNi40LTMuNy0xNi40LTUuNi0yMi4yLTEuOS01LjgtNS4zLTE0LjMtNy41LTE5LTIuMi00LjctNy41LTEzLjctMTEuNy0yMC00LjMtNi41LTExLjgtMTUuOC0xNy4yLTIxLjQtNS4yLTUuNC0xNC4yLTEzLjQtMjAtMTcuNy01LjgtNC40LTE1LjctMTAuNi0yMi0xMy44LTYuMy0zLjMtMTYuMi03LjYtMjItOS41LTUuOC0xLjktMTUtNC40LTIwLjUtNS42LTcuMS0xLjUtMTUtMi4yLTI3LTIuNS05LjMtMC4yLTIwLjQgMC0yNC41IDAuNnoiPjwvcGF0aD48cGF0aCBjbGFzcz0iYyIgZD0ibTE1MC45IDk5LjljLTIuNiAxLjMtNi43IDQuNS05LjIgNy4yLTIuNSAyLjctNS42IDcuNS02LjkgMTAuNmwtMi40IDUuN2MtMy40LTUuNS02LjQtOS4yLTktMTEuNy0yLjUtMi40LTcuMS01LjYtMTAtNy0zLTEuNC04LTMuMy0xMS4zLTQuMi0zLjMtMC44LTkuNS0xLjUtMTMuNy0xLjUtNC4zIDAtMTEgMC44LTE0LjkgMS44LTQgMS05LjYgMy4yLTEyLjUgNC44LTMgMS42LTUuNSAzLTUuNyAyLjktMC4yIDAtMC4zLTEuOS0wLjMtNC4ydi00LjFoLTMxdjEyMi43aDMxYzAtNDMuNCAwLjEtNTYgMC4zLTU2IDAuMi0wLjEgMi43IDEuMyA1LjcgMi45IDIuOSAxLjYgOC44IDMuOCAxMy4xIDQuOCA0LjIgMSAxMC43IDEuOCAxNC4zIDEuOCAzLjYgMCA5LjYtMC44IDEzLjQtMS43IDMuNy0xIDkuNC0zLjEgMTIuNS00LjcgMy4xLTEuNiA3LTQuMyA4LjYtNiAyLjctMi45IDMuMS0zIDMuOC0xIDAuNSAxLjEgMC45IDQuNSAwLjkgNy41IDAgMi45IDEuMSAxMS4yIDIuNCAxOC41IDEuMyA3LjIgMy45IDE3LjggNS43IDIzLjVsMy4zIDEwLjUgMjUuMS0wLjFjLTEyLjgtMjYuMS0xNy40LTM3LjQtMTkuMS00NC4xLTEuNy02LjMtMy40LTE2LjYtMy44LTIzLjItMC41LTcuNS0wLjItMTUuNSAwLjctMjEuNSAwLjktNS4yIDIuMy0xMS40IDMuMy0xMy43IDAuOS0yLjMgMi45LTUuNCA0LjMtNi45IDEuOS0xLjkgMy45LTIuNyA3LjQtMi42IDMuMSAwIDYgMSA4LjMgMi44IDIgMS41IDUuMyA1LjkgNy41IDkuOCAyLjEgMy45IDUuMSAxMi4xIDYuNyAxOC40IDEuNiA2LjIgMy41IDE2LjkgNC4zIDIzLjggMC45IDcuNSAxLjMgMjEuNiAxLjEgMzQuOWwtMC41IDIyLjNoMjhjOS4xLTI5LjEgMTUuOS01MC45IDIxLTY3LjMgNS0xNi40IDkuNS0zMC42IDEwLTMxLjYgMC41LTEgMS4yIDguNCAxLjYgMjAuOSAwLjQgMTIuNyAxLjUgMjcuNiAyLjYgMzMuOSAxLjEgNi4zIDMuNCAxNS42IDUgMjAuOSAxLjcgNS4yIDQuNiAxMi42IDYuNSAxNi40bDMuNCA2LjhoMzMuNGMtNi44LTEzLjQtMTAuMy0yMS44LTEyLjEtMjcuNC0xLjktNS42LTQuNy0xNi02LjEtMjMuMi0yLjQtMTEuNS0yLjctMTYuOC0yLjctNDIuNnYtMjkuNWwtMzEtMC4xYy0xOS4yIDYxLjUtMjUuMSA4MC4xLTI1LjcgODEuMS0wLjYgMS4zLTEuMSAwLjQtMS43LTMtMC40LTIuNi0xLjMtOC4yLTItMTIuNS0wLjctNC4yLTIuNi0xMi4zLTQuMi0xNy45LTEuNi01LjUtNC45LTE0LjEtNy4zLTE5LTIuNy01LjUtNy4yLTExLjktMTEuNS0xNi41LTQuNS00LjctOS42LTguNy0xMy43LTEwLjctNC40LTIuMS05LjItMy4yLTE0LjMtMy41LTUuOC0wLjMtOSAwLjEtMTIuNiAxLjh6Ij48L3BhdGg+PHBhdGggY2xhc3M9ImIiIGQ9Im02NS40IDExMC45Yy0yLjQgMS4zLTUuNiA0LjQtNy4xIDYuOC0yIDMuNS0yLjYgNi4zLTIuNSAxMi4zIDAgNS4yIDAuOSA5LjYgMi42IDEzLjQgMS40IDMuMSA1LjEgOC40IDguMiAxMS43IDMuMSAzLjQgOC40IDcuNSAxMS42IDkuMSA0LjIgMi4xIDggMyAxMi41IDMgMy43IDAuMSA3LjktMC42IDkuNi0xLjQgMS42LTAuOSA0LTIuNSA1LjItMy41IDEuMi0xLjEgMy0zLjYgNC01LjUgMS0yIDEuOS02LjcgMS45LTEwLjggMC01LjEtMC45LTguOS0zLTEzLjctMS43LTMuNi00LjktOC43LTcuMS0xMS4zLTIuMy0yLjYtNy42LTYuNS0xMS44LTguNy01LjgtMi45LTkuMi0zLjgtMTMuNi0zLjgtMy41IDAuMS03LjkgMS4xLTEwLjUgMi40eiI+PC9wYXRoPjwvc3ZnPg=='},
+];
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const n=new Date(),hoy=n.getFullYear()===2026&&n.getMonth()===11?n.getDate():0;
+const de=d=>brechas.filter(b=>b.dia===d);
+const disco=b=>{const s=el('span','logo',b.logo?null:b.web[0]);if(b.logo){const i=el('img');i.src=b.logo;i.alt='';s.append(i)}return s};
+const ver=d=>{
+  const l=de(d),t=el('div');
+  t.append(el('span','',(d===hoy?'Avui':(d===1||d===11?'L’':'El ')+d+' de desembre')+(l.length?' ha tocat':' no n’ha tocat cap')));
+  if(l.length)t.append(el('b','',l.map(b=>b.web).join(' i ')));
+  $('toca').replaceChildren(...l.map(disco),t);
+};
+for(const d of ['dl.','dt.','dc.','dj.','dv.','ds.','dg.'])$('cal').append(el('span','',d));
+for(let d=1;d<=31;d++){
+  const l=de(d),b=el('button',d===hoy?'hoy':'',d);
+  if(d===1)b.style.gridColumn=(new Date(2026,11,1).getDay()+6)%7+1;
+  b.disabled=!l.length;
+  b.setAttribute('aria-label',d+' de desembre'+(l.length?': '+l.map(x=>x.web).join(' i '):''));
+  if(l.length){b.append(disco(l[0]));b.onclick=()=>ver(d)}
+  $('cal').append(b);
+}
+ver(hoy||Math.max(...brechas.map(b=>b.dia)));
+}
+</script></body></html>
